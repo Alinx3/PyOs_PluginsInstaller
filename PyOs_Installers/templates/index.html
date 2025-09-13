@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Repositorio de Plugins</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🌐 Repositorio de Plugins</h1>
+    <p>Selecciona un plugin para descargar</p>
+  </header>
+
+  <main>
+    <ul>
+      {% for plugin in plugins %}
+      <li>
+        <strong>{{ plugin }}</strong><br>
+        <em>Plugin disponible</em><br>
+        <a href="{{ url_for('download_plugin', plugin_name=plugin) }}">⬇ Descargar</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
